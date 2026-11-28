@@ -2,8 +2,10 @@
 import "dotenv/config";
 import express from "express";
 import prisma from "./lib/prisma.js";
+import {errorHandler} from "./middleware/error.middleware.js";
 
 const app = express();
+const PORT = process.env.PORT || 4000;
 
 app.use(express.json());
 
@@ -29,6 +31,10 @@ app.get("/health", async (_req, res) => {
   }
 });
 
-app.listen(4000, () => {
-  console.log("Backend running on http://localhost:4000");
+app.get("/test", (_req, res) => {
+  throw new Error("Testing centralized error handling");
+});
+app.use(errorHandler);
+app.listen(PORT, () => {
+  console.log(`Backend running on http://localhost:${PORT}`);
 });
